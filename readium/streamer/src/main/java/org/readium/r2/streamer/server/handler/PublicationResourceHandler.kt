@@ -21,8 +21,9 @@ import org.nanohttpd.protocols.http.response.Status
 import org.nanohttpd.router.RouterNanoHTTPD
 import org.readium.r2.shared.fetcher.Resource
 import org.readium.r2.shared.fetcher.ResourceInputStream
+import org.readium.r2.shared.publication.Link
+import org.readium.r2.shared.publication.Publication
 import org.readium.r2.streamer.BuildConfig.DEBUG
-import org.readium.r2.streamer.server.ServingFetcher
 import timber.log.Timber
 
 class PublicationResourceHandler : RouterNanoHTTPD.DefaultHandler() {
@@ -46,10 +47,13 @@ class PublicationResourceHandler : RouterNanoHTTPD.DefaultHandler() {
     ): Response = runBlocking {
 
         if (DEBUG) Timber.v("Method: ${session.method}, Uri: ${session.uri}")
-        val fetcher = uriResource.initParameter(ServingFetcher::class.java)
+        val pub = uriResource.initParameter(Publication::class.java)
 
         val href = getHref(session)
-        val resource = fetcher.get(href)
+        val link = pub.linkWithHref(href)
+            ?.copy(href = href) // query parameters must be kept
+            ?: Link(href = href)
+        val resource = pub.get(link)
 
         try {
             serveResponse(session, resource)

@@ -126,7 +126,7 @@ abstract class AbstractServer(
 
         setRoute(basePath + JSON_MANIFEST_HANDLE, ManifestHandler::class.java, fetcher)
         setRoute(basePath + MANIFEST_HANDLE, ManifestHandler::class.java, fetcher)
-        setRoute(basePath + MANIFEST_ITEM_HANDLE, PublicationResourceHandler::class.java, fetcher)
+        setRoute(basePath + MANIFEST_ITEM_HANDLE, PublicationResourceHandler::class.java, publication)
         setRoute(ASSETS_HANDLE, AssetHandler::class.java, assets)
         setRoute(JS_HANDLE, ResourceHandler::class.java, resources)
         setRoute(CSS_HANDLE, ResourceHandler::class.java, resources)

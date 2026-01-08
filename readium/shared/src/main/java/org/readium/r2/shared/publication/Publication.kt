@@ -503,6 +503,17 @@ class Publication(
         throw NotImplementedError()
     }
 
+    @Suppress("DEPRECATION")
+    fun copyWithFetcher(createFetcher: (Fetcher) -> Fetcher): Publication {
+        return Publication(
+            _manifest,
+            createFetcher(fetcher),
+            servicesBuilder,
+            userSettingsUIPreset,
+            cssStyle
+        )
+    }
+
     @Deprecated("Renamed to [listOfAudioClips]", ReplaceWith("listOfAudioClips"))
     val listOfAudioFiles: List<Link> = listOfAudioClips
 

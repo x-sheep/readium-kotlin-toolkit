@@ -34,27 +34,10 @@ dependencyResolutionManagement {
         mavenCentral()
         maven(url = "https://jcenter.bintray.com")
         maven(url = "https://s3.amazonaws.com/repo.commonsware.com")
-        maven(url = "https://customers.pspdfkit.com/maven")
     }
 }
 
 rootProject.name = "Readium"
-
-include(":readium:adapters:pdfium:pdfium-document")
-project(":readium:adapters:pdfium:pdfium-document")
-    .name = "readium-adapter-pdfium-document"
-
-include(":readium:adapters:pdfium:pdfium-navigator")
-project(":readium:adapters:pdfium:pdfium-navigator")
-    .name = "readium-adapter-pdfium-navigator"
-
-include(":readium:adapters:pspdfkit:pspdfkit-document")
-project(":readium:adapters:pspdfkit:pspdfkit-document")
-    .name = "readium-adapter-pspdfkit-document"
-
-include(":readium:adapters:pspdfkit:pspdfkit-navigator")
-project(":readium:adapters:pspdfkit:pspdfkit-navigator")
-    .name = "readium-adapter-pspdfkit-navigator"
 
 include(":readium:lcp")
 project(":readium:lcp")

@@ -21,7 +21,7 @@ import org.readium.r2.shared.util.mediatype.MediaType
 import org.readium.r2.streamer.BuildConfig
 import timber.log.Timber
 
-internal abstract class BaseHandler : RouterNanoHTTPD.DefaultHandler() {
+abstract class BaseHandler : RouterNanoHTTPD.DefaultHandler() {
 
     override fun getMimeType(): String? = null
     override fun getText(): String = ""

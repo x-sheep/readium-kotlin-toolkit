@@ -20,7 +20,7 @@ import org.readium.r2.streamer.server.Assets
  *
  * The NanoHTTPD init parameter must be an instance of `Assets`.
  */
-internal class AssetHandler : BaseHandler() {
+class AssetHandler : BaseHandler() {
 
     override fun handle(
         resource: RouterNanoHTTPD.UriResource,

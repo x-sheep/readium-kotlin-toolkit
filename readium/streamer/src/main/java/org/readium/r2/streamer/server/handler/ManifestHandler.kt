@@ -15,7 +15,7 @@ import org.nanohttpd.router.RouterNanoHTTPD
 import org.readium.r2.shared.util.mediatype.MediaType
 import org.readium.r2.streamer.server.ServingFetcher
 
-internal class ManifestHandler : BaseHandler() {
+class ManifestHandler : BaseHandler() {
 
     override fun handle(
         resource: RouterNanoHTTPD.UriResource,

@@ -19,7 +19,7 @@ import org.readium.r2.streamer.server.Files
  *
  * The NanoHTTPD init parameter must be an instance of `Files`.
  */
-internal class FileHandler : BaseHandler() {
+class FileHandler : BaseHandler() {
 
     override fun handle(
         resource: RouterNanoHTTPD.UriResource,

@@ -57,7 +57,6 @@ dependencies {
     implementation(project(":readium:readium-navigator"))
     implementation(project(":readium:readium-navigator-media2"))
     implementation(project(":readium:readium-opds"))
-    implementation(project(":readium:readium-lcp"))
 
     implementation(libs.androidx.compose.activity)
     implementation(libs.androidx.activity.ktx)

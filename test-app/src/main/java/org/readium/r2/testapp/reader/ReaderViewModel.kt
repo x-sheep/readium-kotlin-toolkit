@@ -242,7 +242,6 @@ class ReaderViewModel(
 
     sealed class Event {
         object OpenOutlineRequested : Event()
-        object OpenDrmManagementRequested : Event()
         object StartNewSearch : Event()
         class Failure(val error: UserException) : Event()
     }

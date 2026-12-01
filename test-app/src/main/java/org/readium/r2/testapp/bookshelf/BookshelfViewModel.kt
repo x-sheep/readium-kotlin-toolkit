@@ -31,7 +31,6 @@ import org.readium.r2.shared.extensions.tryOrNull
 import org.readium.r2.shared.publication.Publication
 import org.readium.r2.shared.publication.asset.FileAsset
 import org.readium.r2.shared.publication.services.cover
-import org.readium.r2.shared.util.flatMap
 import org.readium.r2.shared.util.mediatype.MediaType
 import org.readium.r2.testapp.BuildConfig
 import org.readium.r2.testapp.domain.model.Book
@@ -105,27 +104,7 @@ class BookshelfViewModel(application: Application) : AndroidViewModel(applicatio
     private suspend fun importPublication(
         sourceFile: File
     ) {
-        val sourceMediaType = sourceFile.mediaType()
-        val publicationAsset: FileAsset =
-            if (sourceMediaType != MediaType.LCP_LICENSE_DOCUMENT)
-                FileAsset(sourceFile, sourceMediaType)
-            else {
-                app.readium.lcpService
-                    .flatMap { it.acquirePublication(sourceFile) }
-                    .fold(
-                        {
-                            val mediaType =
-                                MediaType.of(fileExtension = File(it.suggestedFilename).extension)
-                            FileAsset(it.localFile, mediaType)
-                        },
-                        {
-                            tryOrNull { sourceFile.delete() }
-                            Timber.d(it)
-                            channel.send(Event.ImportPublicationFailed(it.message))
-                            return
-                        }
-                    )
-            }
+        val publicationAsset = FileAsset(sourceFile, sourceFile.mediaType())
 
         val mediaType = publicationAsset.mediaType()
         val fileName = "${UUID.randomUUID()}.${mediaType.fileExtension}"

@@ -41,10 +41,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "Readium"
 
-include(":readium:lcp")
-project(":readium:lcp")
-    .name = "readium-lcp"
-
 include(":readium:navigator")
 project(":readium:navigator")
     .name = "readium-navigator"

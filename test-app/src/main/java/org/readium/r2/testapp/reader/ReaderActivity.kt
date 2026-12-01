@@ -26,8 +26,6 @@ import org.readium.r2.shared.publication.Locator
 import org.readium.r2.testapp.Application
 import org.readium.r2.testapp.R
 import org.readium.r2.testapp.databinding.ActivityReaderBinding
-import org.readium.r2.testapp.drm.DrmManagementContract
-import org.readium.r2.testapp.drm.DrmManagementFragment
 import org.readium.r2.testapp.outline.OutlineContract
 import org.readium.r2.testapp.outline.OutlineFragment
 
@@ -89,15 +87,6 @@ open class ReaderActivity : AppCompatActivity() {
             }
         )
 
-        supportFragmentManager.setFragmentResultListener(
-            DrmManagementContract.REQUEST_KEY,
-            this,
-            FragmentResultListener { _, result ->
-                if (DrmManagementContract.parseResult(result).hasReturned)
-                    finish()
-            }
-        )
-
         supportFragmentManager.addOnBackStackChangedListener {
             reconfigureActionBar()
         }
@@ -137,13 +126,12 @@ open class ReaderActivity : AppCompatActivity() {
 
         title = when (currentFragment) {
             is OutlineFragment -> model.publication.metadata.title
-            is DrmManagementFragment -> getString(R.string.title_fragment_drm_management)
             else -> null
         }
 
         supportActionBar!!.setDisplayHomeAsUpEnabled(
             when (currentFragment) {
-                is OutlineFragment, is DrmManagementFragment -> true
+                is OutlineFragment -> true
                 else -> false
             }
         )
@@ -157,7 +145,6 @@ open class ReaderActivity : AppCompatActivity() {
     private fun handleReaderFragmentEvent(event: ReaderViewModel.Event) {
         when (event) {
             is ReaderViewModel.Event.OpenOutlineRequested -> showOutlineFragment()
-            is ReaderViewModel.Event.OpenDrmManagementRequested -> showDrmManagementFragment()
             is ReaderViewModel.Event.Failure -> showError(event.error)
             else -> {}
         }
@@ -180,19 +167,6 @@ open class ReaderActivity : AppCompatActivity() {
         supportFragmentManager.popBackStack()
     }
 
-    private fun showDrmManagementFragment() {
-        supportFragmentManager.commit {
-            add(
-                R.id.activity_container,
-                DrmManagementFragment::class.java,
-                Bundle(),
-                DRM_FRAGMENT_TAG
-            )
-            hide(readerFragment)
-            addToBackStack(null)
-        }
-    }
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             android.R.id.home -> {
@@ -206,6 +180,5 @@ open class ReaderActivity : AppCompatActivity() {
     companion object {
         const val READER_FRAGMENT_TAG = "reader"
         const val OUTLINE_FRAGMENT_TAG = "outline"
-        const val DRM_FRAGMENT_TAG = "drm"
     }
 }

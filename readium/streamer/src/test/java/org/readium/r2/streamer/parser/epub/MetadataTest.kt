@@ -10,8 +10,9 @@
 package org.readium.r2.streamer.parser.epub
 
 import org.assertj.core.api.Assertions.assertThat
+import java.time.Instant
+import java.util.Date
 import org.assertj.core.api.Assertions.entry
-import org.joda.time.DateTime
 import org.junit.Assert.assertNotNull
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -288,14 +289,14 @@ class DateTest {
 
     @Test
     fun `Publication date is rightly parsed`() {
-        val expected = DateTime.parse("1865-07-04T00:00:00Z").toDate()
+        val expected = Date(Instant.parse("1865-07-04T00:00:00Z").toEpochMilli())
         assertThat(epub2Metadata.published).isEqualTo(expected)
         assertThat(epub3Metadata.published).isEqualTo(expected)
     }
 
     @Test
     fun `Modification date is rightly parsed`() {
-        val expected = DateTime.parse("2012-04-02T12:47:00Z").toDate()
+        val expected = Date(Instant.parse("2012-04-02T12:47:00Z").toEpochMilli())
         assertThat(epub2Metadata.modified).isEqualTo(expected)
         assertThat(epub3Metadata.modified).isEqualTo(expected)
     }

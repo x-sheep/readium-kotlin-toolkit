@@ -11,7 +11,6 @@ import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import java.text.DateFormat
 import java.util.*
-import org.joda.time.DateTime
 import org.readium.r2.shared.extensions.asInstance
 
 /**
@@ -91,7 +90,6 @@ open class UserException protected constructor(
                 val args = args.map { arg ->
                     when (arg) {
                         is Date -> DateFormat.getDateInstance().format(arg)
-                        is DateTime -> DateFormat.getDateInstance().format(arg.toDate())
                         else -> arg
                     }
                 }

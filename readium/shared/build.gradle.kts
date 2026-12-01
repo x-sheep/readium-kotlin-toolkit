@@ -23,6 +23,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true
     }
     testOptions {
         unitTests.isIncludeAndroidResources = true
@@ -65,6 +66,8 @@ publishing {
 }
 
 dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
+
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.browser)
     implementation("com.github.kittinunf.fuel:fuel-android:2.3.1") {
@@ -73,7 +76,6 @@ dependencies {
     }
     implementation("com.github.kittinunf.fuel:fuel:2.3.1")
     implementation(libs.timber)
-    implementation(libs.joda.time)
     implementation("nl.komponents.kovenant:kovenant-android:3.3.0")
     implementation("nl.komponents.kovenant:kovenant-combine:3.3.0")
     implementation("nl.komponents.kovenant:kovenant-core:3.3.0")

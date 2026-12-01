@@ -9,9 +9,17 @@
 
 package org.readium.r2.shared.extensions
 
+import java.time.Instant
+import java.time.format.DateTimeFormatter
 import java.util.*
-import org.joda.time.DateTime
-import org.joda.time.DateTimeZone
+
+/**
+ * ISO 8601 formatter with millisecond precision, e.g. `2001-01-01T12:36:27.000Z`.
+ */
+private val iso8601Formatter: DateTimeFormatter =
+    DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss.SSSXXX", Locale.ROOT)
 
 fun Date.toIso8601String(timeZone: TimeZone = TimeZone.getTimeZone("UTC")): String =
-    DateTime(this, DateTimeZone.forTimeZone(timeZone)).toString()
+    Instant.ofEpochMilli(time)
+        .atZone(timeZone.toZoneId())
+        .format(iso8601Formatter)

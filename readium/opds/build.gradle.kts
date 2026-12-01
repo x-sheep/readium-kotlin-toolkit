@@ -22,6 +22,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true
     }
     testOptions {
         unitTests.isIncludeAndroidResources = true
@@ -60,11 +61,12 @@ publishing {
 }
 
 dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
+
     api(project(":readium:readium-shared"))
 
     implementation(libs.androidx.appcompat)
     implementation(libs.timber)
-    implementation(libs.joda.time)
     implementation("nl.komponents.kovenant:kovenant:3.3.0")
     implementation(libs.kotlinx.coroutines.core)
 

@@ -12,7 +12,7 @@ package org.readium.r2.opds
 import java.net.URL
 import nl.komponents.kovenant.Promise
 import nl.komponents.kovenant.then
-import org.joda.time.DateTime
+import org.readium.r2.shared.extensions.iso8601ToDate
 import org.readium.r2.shared.extensions.toList
 import org.readium.r2.shared.extensions.toMap
 import org.readium.r2.shared.opds.*
@@ -96,7 +96,7 @@ class OPDS1Parser {
                 ?: throw Exception(OPDSParserError.MissingTitle.name)
             val feed = Feed(feedTitle, 1, url)
             val tmpDate = root.getFirst("updated", Namespaces.Atom)?.text
-            feed.metadata.modified = tmpDate?.let { DateTime(it).toDate() }
+            feed.metadata.modified = tmpDate?.iso8601ToDate()
 
             val totalResults = root.getFirst("TotalResults", Namespaces.Search)?.text
             totalResults?.let {
@@ -365,10 +365,10 @@ class OPDS1Parser {
                     localizedTitle = LocalizedString(title),
 
                     modified = entry.getFirst("updated", Namespaces.Atom)
-                        ?.let { DateTime(it.text).toDate() },
+                        ?.text?.iso8601ToDate(),
 
                     published = entry.getFirst("published", Namespaces.Atom)
-                        ?. let { DateTime(it.text).toDate() },
+                        ?.text?.iso8601ToDate(),
 
                     languages = entry.get("language", Namespaces.Dcterms)
                         .mapNotNull { it.text },

@@ -30,6 +30,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true
     }
     buildFeatures {
         viewBinding = true
@@ -49,6 +50,8 @@ android {
 }
 
 dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
+
     implementation(libs.kotlin.stdlib)
     implementation(libs.androidx.legacy.v4)
 
@@ -84,7 +87,6 @@ dependencies {
         // Legacy support annotations are not needed at runtime and would require Jetifier.
         exclude(group = "com.android.support", module = "support-annotations")
     }
-    implementation(libs.joda.time)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.jsoup)
 

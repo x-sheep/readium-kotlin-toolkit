@@ -12,9 +12,9 @@ package org.readium.r2.opds
 import java.net.URL
 import nl.komponents.kovenant.Promise
 import nl.komponents.kovenant.then
-import org.joda.time.DateTime
 import org.json.JSONArray
 import org.json.JSONObject
+import org.readium.r2.shared.extensions.iso8601ToDate
 import org.readium.r2.shared.extensions.removeLastComponent
 import org.readium.r2.shared.opds.*
 import org.readium.r2.shared.publication.Link
@@ -171,7 +171,7 @@ class OPDS2Parser {
             }
             if (metadataDict.has("modified")) {
                 metadataDict.get("modified").let {
-                    opdsMetadata.modified = DateTime(it.toString()).toDate()
+                    opdsMetadata.modified = it.toString().iso8601ToDate()
                 }
             }
             if (metadataDict.has("@type")) {

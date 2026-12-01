@@ -1,8 +1,8 @@
 package org.readium.r2.opds
 
 import java.net.URL
+import java.time.Instant
 import java.util.*
-import org.joda.time.DateTime
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
@@ -325,5 +325,5 @@ class OPDS1ParserTest {
         OPDS1Parser.parse(fixtures.bytesAt(filename), url)
 
     private fun parseDate(string: String): Date =
-        DateTime.parse(string).toDate()
+        Date(Instant.parse(string).toEpochMilli())
 }

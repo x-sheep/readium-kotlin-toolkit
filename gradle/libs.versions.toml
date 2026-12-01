@@ -31,12 +31,13 @@ androidx-webkit = "1.5.0"
 
 assertj = "3.23.1"
 
+desugar-jdk-libs = "2.1.5"
+
 dokka = "2.3.0"
 
 google-exoplayer = "2.18.1"
 google-material = "1.7.0"
 
-joda-time = "2.12.1"
 jsoup = "1.15.3"
 junit = "4.13.2"
 
@@ -99,6 +100,8 @@ androidx-webkit = { group = "androidx.webkit", name = "webkit", version.ref = "a
 
 assertj = { group = "org.assertj", name = "assertj-core", version.ref = "assertj" }
 
+desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugar-jdk-libs" }
+
 dokka-gradle = { group = "org.jetbrains.dokka", name = "dokka-gradle-plugin", version.ref = "dokka" }
 
 google-exoplayer-core = { group = "com.google.android.exoplayer", name = "exoplayer-core", version.ref = "google-exoplayer" }
@@ -108,7 +111,6 @@ google-exoplayer-ui = { group = "com.google.android.exoplayer", name = "exoplaye
 google-exoplayer-workmanager = { group = "com.google.android.exoplayer", name = "extension-workmanager", version.ref = "google-exoplayer" }
 google-material = { group = "com.google.android.material", name = "material", version.ref = "google-material" }
 
-joda-time = { group = "joda-time", name = "joda-time", version.ref = "joda-time" }
 jsoup = { group = "org.jsoup", name = "jsoup", version.ref = "jsoup" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 

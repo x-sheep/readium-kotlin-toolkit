@@ -79,7 +79,6 @@ dependencies {
     implementation("com.mcxiaoke.koi:async:0.5.5") {
         exclude(module = "support-v4")
     }
-    implementation(libs.joda.time)
     implementation(libs.kotlinx.coroutines.core)
 
     // Tests

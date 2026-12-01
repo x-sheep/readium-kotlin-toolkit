@@ -9,7 +9,10 @@ import org.jetbrains.dokka.gradle.DokkaTaskPartial
 plugins {
     id("com.android.application") apply false
     id("com.android.library") apply false
-    id("org.jetbrains.kotlin.android") apply false
+    id("com.google.devtools.ksp") apply false
+    id("org.jetbrains.kotlin.plugin.compose") apply false
+    id("org.jetbrains.kotlin.plugin.parcelize") apply false
+    id("org.jetbrains.kotlin.plugin.serialization") apply false
     id("org.jetbrains.dokka") apply true
     id("org.jlleitschuh.gradle.ktlint") apply true
 }
@@ -31,14 +34,13 @@ subprojects {
     apply(plugin = "org.jlleitschuh.gradle.ktlint")
 
     ktlint {
+        // Code style and disabled rules are configured in .editorconfig.
         android.set(true)
-        disabledRules.add("no-wildcard-imports")
-        disabledRules.add("max-line-length")
     }
 }
 
-tasks.register("clean", Delete::class).configure {
-    delete(rootProject.buildDir)
+tasks.named("clean", Delete::class).configure {
+    delete(rootProject.layout.buildDirectory)
 }
 
 tasks.register("cleanDocs", Delete::class).configure {

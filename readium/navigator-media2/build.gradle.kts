@@ -6,7 +6,6 @@
 
 plugins {
     id("com.android.library")
-    kotlin("android")
     kotlin("plugin.parcelize")
     id("maven-publish")
     id("org.jetbrains.dokka")
@@ -15,34 +14,37 @@ plugins {
 android {
     resourcePrefix = "readium_"
 
-    compileSdk = 33
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 21
-        targetSdk = 33
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    testOptions.targetSdk = 36
+    lint.targetSdk = 36
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        jvmTarget = "1.8"
-        freeCompilerArgs = freeCompilerArgs + listOf(
-            "-opt-in=kotlin.RequiresOptIn",
-            "-opt-in=org.readium.r2.shared.InternalReadiumApi"
-        )
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     buildTypes {
         getByName("release") {
             isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android.txt"))
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
     buildFeatures {
         viewBinding = true
     }
     namespace = "org.readium.navigator.media2"
+    publishing {
+        singleVariant("release")
+    }
+}
+
+kotlin {
+    compilerOptions {
+        optIn.add("org.readium.r2.shared.InternalReadiumApi")
+    }
 }
 
 publishing {

@@ -6,7 +6,6 @@
 
 plugins {
     id("com.android.library")
-    kotlin("android")
     kotlin("plugin.parcelize")
     kotlin("plugin.serialization")
     id("maven-publish")
@@ -14,33 +13,40 @@ plugins {
 }
 
 android {
-    compileSdk = 33
+    compileSdk = 36
     defaultConfig {
         minSdk = 21
-        targetSdk = 33
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    testOptions.targetSdk = 36
+    lint.targetSdk = 36
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        allWarningsAsErrors = true
-        freeCompilerArgs = freeCompilerArgs + listOf(
-            "-opt-in=kotlin.RequiresOptIn",
-            "-opt-in=org.readium.r2.shared.InternalReadiumApi"
-        )
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }
+    buildFeatures {
+        buildConfig = true
+    }
     buildTypes {
         getByName("release") {
             isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android.txt"))
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
     namespace = "org.readium.r2.shared"
+    publishing {
+        singleVariant("release")
+    }
+}
+
+kotlin {
+    compilerOptions {
+        allWarningsAsErrors = true
+        optIn.add("org.readium.r2.shared.InternalReadiumApi")
+    }
 }
 
 publishing {
@@ -61,7 +67,10 @@ publishing {
 dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.browser)
-    implementation("com.github.kittinunf.fuel:fuel-android:2.3.1")
+    implementation("com.github.kittinunf.fuel:fuel-android:2.3.1") {
+        // Clashes with kotlin-parcelize-runtime, which provides the same classes.
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-android-extensions-runtime")
+    }
     implementation("com.github.kittinunf.fuel:fuel:2.3.1")
     implementation(libs.timber)
     implementation(libs.joda.time)

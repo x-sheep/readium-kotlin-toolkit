@@ -18,12 +18,14 @@ pluginManagement {
     // it to integrate Readium in submodules.
     // See https://github.com/readium/kotlin-toolkit/pull/97
     plugins {
-        id("com.android.application") version ("7.3.1")
-        id("com.android.library") version ("7.3.1")
-        id("org.jetbrains.kotlin.android") version ("1.7.20")
-        id("org.jetbrains.dokka") version ("1.7.20")
-        id("org.jetbrains.kotlin.plugin.serialization") version ("1.7.10")
-        id("org.jlleitschuh.gradle.ktlint") version ("11.0.0")
+        id("com.android.application") version ("9.5.3")
+        id("com.android.library") version ("9.5.3")
+        id("com.google.devtools.ksp") version ("2.3.14")
+        id("org.jetbrains.dokka") version ("2.3.0")
+        id("org.jetbrains.kotlin.plugin.compose") version ("2.4.21")
+        id("org.jetbrains.kotlin.plugin.parcelize") version ("2.4.21")
+        id("org.jetbrains.kotlin.plugin.serialization") version ("2.4.21")
+        id("org.jlleitschuh.gradle.ktlint") version ("14.2.0")
     }
 }
 dependencyResolutionManagement {

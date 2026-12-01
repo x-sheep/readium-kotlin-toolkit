@@ -17,6 +17,9 @@ interface MemoryObserver {
         Moderate, Low, Critical;
 
         companion object {
+            // The TRIM_MEMORY_RUNNING_* levels are deprecated since API 35, but are still
+            // delivered on older devices.
+            @Suppress("DEPRECATION")
             fun fromLevel(level: Int): Level =
                 when {
                     level <= ComponentCallbacks2.TRIM_MEMORY_RUNNING_MODERATE -> Moderate
@@ -40,6 +43,7 @@ interface MemoryObserver {
         fun asComponentCallbacks2(observer: MemoryObserver): ComponentCallbacks2 =
             object : ComponentCallbacks2 {
                 override fun onConfigurationChanged(config: Configuration) {}
+                @Deprecated("Deprecated in Java")
                 override fun onLowMemory() {}
 
                 override fun onTrimMemory(level: Int) {

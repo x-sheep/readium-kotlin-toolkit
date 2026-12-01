@@ -123,12 +123,14 @@ class ResourceInputStream(
     /**
      * Closes the underlying resource.
      */
-    override fun close() = synchronized(this) {
-        if (isClosed)
-            return
+    override fun close() {
+        synchronized(this) {
+            if (isClosed)
+                return
 
-        isClosed = true
-        runBlocking { resource.close() }
+            isClosed = true
+            runBlocking { resource.close() }
+        }
     }
 
     private fun checkNotClosed() {

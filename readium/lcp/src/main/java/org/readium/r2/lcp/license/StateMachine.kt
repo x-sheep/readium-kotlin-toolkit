@@ -80,12 +80,14 @@ internal class StateMachine<STATE : Any, EVENT : Any> private constructor(
         abstract val fromState: STATE
         abstract val event: EVENT
 
+        @ExposedCopyVisibility
         data class Valid<out STATE : Any, out EVENT : Any> internal constructor(
             override val fromState: STATE,
             override val event: EVENT,
             val toState: STATE
         ) : Transition<STATE, EVENT>()
 
+        @ExposedCopyVisibility
         data class Invalid<out STATE : Any, out EVENT : Any> internal constructor(
             override val fromState: STATE,
             override val event: EVENT
@@ -103,6 +105,7 @@ internal class StateMachine<STATE : Any, EVENT : Any> private constructor(
             val onExitListeners = mutableListOf<(STATE, EVENT) -> Unit>()
             val transitions = linkedMapOf<Matcher<EVENT, EVENT>, (STATE, EVENT) -> TransitionTo<STATE>>()
 
+            @ExposedCopyVisibility
             data class TransitionTo<out STATE : Any> internal constructor(
                 val toState: STATE
             )
